@@ -11,9 +11,10 @@ interface IssueLoadingProps {
   setSelectedWallet: (value: WalletItem | null) => void;
   setShowLoader: (value: boolean) => void;
   setIsWalletOpen: (value: boolean) => void;
+  issueTitle: string;
 }
 
-function IssueLoading({ isLoaderOpen, setInitialLoading,  setSelectedWallet, initialLoading, setShowLoader , setIsWalletOpen}: IssueLoadingProps) {
+function IssueLoading({ isLoaderOpen, setInitialLoading,  setSelectedWallet, issueTitle, initialLoading, setShowLoader , setIsWalletOpen}: IssueLoadingProps) {
   const [loadPercent, setLoadPercent] = useState(0);
 
   // 1. Manage body overflow lock safely
@@ -77,13 +78,13 @@ useEffect(() => {
       key="initial-loader"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 bg-[#060606] z-[110] flex flex-col items-center justify-center text-center px-4 select-none"
+      className="fixed inset-0 bg-[#060606] z-110 flex flex-col items-center justify-center text-center px-4 select-none"
     >
       <div className="w-14 h-14 bg-neutral-900 border border-neutral-800 rounded-2xl flex items-center justify-center relative mb-5">
         <span className="text-amber-500 text-xl">⚠️</span>
         <div className="absolute inset-0 border border-t-blue-500 rounded-2xl animate-spin" />
       </div>
-      <h3 className="text-white text-base font-bold tracking-wide mb-1">Connecting to LOGIN ERROR</h3>
+      <h3 className="text-white text-base font-bold tracking-wide mb-1">Connecting to {issueTitle}</h3>
       <p className="text-neutral-500 text-xs font-medium mb-6">Please wait while we establish a secure connection...</p>
       
       <div className="w-full max-w-xs bg-neutral-900 h-1 rounded-full overflow-hidden mb-2">

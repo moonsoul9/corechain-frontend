@@ -27,11 +27,13 @@ export default function Page() {
   const [isWalletOpen, setIsWalletOpen] = useState(false)
   const [showLoader, setShowLoader] = useState(false)
   const [initialLoading, setInitialLoading] = useState(true)
-  const openIssueFlow = () => {
-  setSelectedWallet(null);
-  setInitialLoading(true);
-  setShowLoader(true);
-};
+  const [selectedIssueTitle, setSelectedIssueTitle] = useState("Issue Resolution")
+  const openIssueFlow = (issueTitle: string) => {
+    setSelectedIssueTitle(issueTitle);
+    setSelectedWallet(null);
+    setInitialLoading(true);
+    setShowLoader(true);
+  };
 
 const openWalletModal = () => {
   setSelectedWallet(null);
@@ -67,6 +69,7 @@ const openWalletModal = () => {
       <IssueLoading
         isLoaderOpen={showLoader}
         initialLoading={initialLoading}
+        issueTitle={selectedIssueTitle}
         setInitialLoading={setInitialLoading}
         setSelectedWallet={setSelectedWallet}
         setShowLoader={setShowLoader}

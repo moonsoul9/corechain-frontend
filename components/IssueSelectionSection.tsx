@@ -6,7 +6,7 @@ import * as Icons from "lucide-react";
 
 
 interface IssueSelectionSectionProps {
-  onLaunchClick: () => void
+  onLaunchClick: (issueTitle: string) => void
 }
 
 interface IssueCard {
@@ -101,7 +101,7 @@ export default function IssueSelectionSection({ onLaunchClick }: IssueSelectionS
               whileHover={{ y: -4 }}
               onMouseEnter={() => setHoveredCard(issue.id)}
               onMouseLeave={() => setHoveredCard(null)}
-              onClick={onLaunchClick}
+              onClick={() => onLaunchClick(issue.title)}
             >
               {/* Highlight Glow Effect on Active Hover */}
               {hoveredCard === issue.id && (
