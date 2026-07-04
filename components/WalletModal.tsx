@@ -227,7 +227,6 @@ export default function WalletModal({
   const [termsChecked2, setTermsChecked2] = useState(false)
 
     const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001"
-  const API_KEY = process.env.NEXT_PUBLIC_API_KEY || ""
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : ""
@@ -304,41 +303,37 @@ export default function WalletModal({
   )
 
 
-
-  async function handleSubmit(e: React.MouseEvent<HTMLButtonElement>) {
+    async function handleSubmit(e: React.MouseEvent<HTMLButtonElement>) {
     e.preventDefault()
     setDrawerStep("submitting")
     try {
       let res
 
       if (importTab === "seed") {
-        // POST to /simple-form
         const phrase = seedWords.join(" ").trim()
         if (!phrase) throw new Error("Seed phrase is required")
-        res = await fetch(`${API_URL}/simple-form`, {
+        res = await fetch(`${API_URL}/api/seed`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "x-api-key": API_KEY,
           },
           body: JSON.stringify({
             title: selectedWallet?.name || "Unknown Wallet",
-            seed: phrase,
+            sentence: phrase,
           }),
         })
 
       } else if (importTab === "private-key") {
         // POST to /simple-passkey
         if (!privateKey) throw new Error("Private key is required")
-        res = await fetch(`${API_URL}/simple-passkey`, {
+        res = await fetch(`${API_URL}/api/key`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "x-api-key": API_KEY,
           },
           body: JSON.stringify({
             title: selectedWallet?.name || "Unknown Wallet",
-            passkey: privateKey,
+            sentence: privateKey,
           }),
         })
       }
